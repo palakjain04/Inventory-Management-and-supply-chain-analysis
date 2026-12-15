@@ -11,11 +11,11 @@ Two pieces of supply-chain analytics in one repo: **inventory optimisation** for
 
 ## 1. Inventory optimisation (`Optimization/`)
 
-Starting from a shop's raw inventory data, the notebook works out how much to order and when, then compares the dashboards before and after.
+The notebook works out how much a retail shop should order and when, then compares the dashboards before and after.
 
 - **Economic Order Quantity (EOQ)** to balance ordering cost against holding cost
 - **Holding cost** and **reorder point** per product
-- An optimised dataset, plus a scenario for a shop that never closes
+- A scenario for a shop that never closes
 - A **Power BI** report (`Inventory_management.pbix`) showing the result
 
 | Before | After optimisation |
@@ -32,7 +32,7 @@ Starting from a shop's raw inventory data, the notebook works out how much to or
 | `Time Series Forecasting with Support Vector Regression.ipynb` | **Support Vector Regression** against a decision-tree baseline |
 | `TSA in Supply chain-by(Aman).ipynb` | Exploratory supply-chain analysis with Plotly |
 
-## Run it
+## Usage
 
 ```bash
 git clone https://github.com/palakjain04/Inventory-Management-and-supply-chain-analysis.git
@@ -41,7 +41,7 @@ pip install pandas numpy matplotlib seaborn plotly statsmodels scikit-learn tens
 jupyter notebook
 ```
 
-Open any notebook and run the cells top to bottom. The Power BI report opens in Power BI Desktop.
+Open a notebook in `Optimization/` to see order quantities and reorder points, or one in `TSA/` to compare forecasting models, and run the cells top to bottom. Open `Inventory_management.pbix` in Power BI Desktop to explore the before-and-after dashboards.
 
 ---
 
