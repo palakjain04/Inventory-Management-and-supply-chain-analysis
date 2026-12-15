@@ -1,88 +1,48 @@
-# Inventory-Management-and-supply-chain-analysis
+# Inventory Management & Supply Chain Analysis
 
-# Inventory Management System
+Two pieces of supply-chain analytics in one repo: **inventory optimisation** for a retail shop, and **time-series demand and price forecasting** with classical, multivariate and deep-learning models.
 
-## Overview
-The **Inventory Management System and supply chain analysis** is a comprehensive solution designed to streamline and optimize supply chain processes. Built using advanced data analytics and optimization techniques, the system enables businesses to efficiently manage inventory, reduce costs, and improve operational efficiency.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![statsmodels](https://img.shields.io/badge/statsmodels-4051B5?style=flat-square)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
 
-## Key Features
-- **Real-Time Inventory Tracking**: Monitor stock levels and movements across warehouses in real-time.
-- **Demand Forecasting**: Predict future demand using machine learning algorithms for accurate planning.
-- **Supply Chain Optimization**: Leverage optimization techniques to minimize costs and maximize efficiency.
-- **Reorder Point Calculation**: Automatically determine when to restock items based on historical data and trends.
-- **Data Visualization**: Interactive dashboards and reports for actionable insights.
-- **Integration**: Seamlessly integrates with existing ERP systems and third-party logistics providers.
+## 1. Inventory optimisation (`Optimization/`)
 
-## Technology Stack
-- **Programming Languages**: `Python`, `SQL`
-- **Libraries**: `Pandas`, `NumPy`, `SciPy`, `Scikit-learn`, `Matplotlib`, `Plotly`
-- **Version Control**: `Git`
+Starting from a shop's raw inventory data, the notebook works out how much to order and when, then compares the dashboards before and after.
 
-## Installation
-1. Clone the repository:
-    ```bash
-    git clone https://github.com/username/inventory-management-system.git
-    ```
-2. Navigate to the project directory:
-    ```bash
-    cd inventory-management-system
-    ```
-3. Install dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
-4. Configure the database in `config.py`.
-5. Run the application:
-    ```bash
-    python app.py
-    ```
-6. Access the application at `http://localhost:5000`.
+- **Economic Order Quantity (EOQ)** to balance ordering cost against holding cost
+- **Holding cost** and **reorder point** per product
+- An optimised dataset, plus a scenario for a shop that never closes
+- A **Power BI** report (`Inventory_management.pbix`) showing the result
 
-## How It Works
-1. **Data Collection**: Import inventory and sales data into the system.
-2. **Analysis**: Use built-in analytics tools to examine stock levels, trends, and reorder points.
-![Initial_dashboard](https://github.com/user-attachments/assets/bf3b13ea-9b2b-46d8-a18a-7e0c18ea4c3b)
+| Before | After optimisation |
+|---|---|
+| ![Initial dashboard](Optimization/Initial_dashboard.png) | ![Optimized dashboard](Optimization/Optimized_dashboard.png) |
 
-3. **Forecasting**: Predict demand using machine learning models for optimal inventory planning.
-4. **Optimization**: Implement strategies to minimize holding costs and avoid stockouts.
-![Optimized_dashboard](https://github.com/user-attachments/assets/61382cf1-bdc6-4a54-9d0c-23c6c1f22ebc)
+## 2. Time-series forecasting (`TSA/`)
 
-5. **Reporting**: Generate reports to identify areas of improvement in the supply chain.
+| Notebook | Approach |
+|---|---|
+| `TSA  (1).ipynb` | Seasonal decomposition, ACF/PACF and **ARIMA** price forecasting |
+| `VAR multivariate.ipynb` | Stationarity tests and a **Vector Autoregression** across related series |
+| `VARMA model.ipynb` | **VARMAX** and a multivariate **LSTM** forecaster |
+| `Time Series Forecasting with Support Vector Regression.ipynb` | **Support Vector Regression** against a decision-tree baseline |
+| `TSA in Supply chain-by(Aman).ipynb` | Exploratory supply-chain analysis with Plotly |
 
-## Use Cases
-- **Retail Businesses**: Optimize stock across multiple stores and warehouses.
-- **Manufacturers**: Manage raw material inventory and production schedules.
-- **Logistics Companies**: Streamline distribution and reduce transportation costs.
+## Run it
 
-## Contributions
-Contributions are welcome! Please follow these steps:
-1. Fork the repository.
-2. Create a new branch:
-    ```bash
-    git checkout -b feature-branch
-    ```
-3. Commit your changes:
-    ```bash
-    git commit -m 'Add feature description'
-    ```
-4. Push to the branch:
-    ```bash
-    git push origin feature-branch
-    ```
-5. Open a pull request.
+```bash
+git clone https://github.com/palakjain04/Inventory-Management-and-supply-chain-analysis.git
+cd Inventory-Management-and-supply-chain-analysis
+pip install pandas numpy matplotlib seaborn plotly statsmodels scikit-learn tensorflow jupyter
+jupyter notebook
+```
 
-
-## Acknowledgments
-- Inspired by modern supply chain challenges.
-- Thanks to the open-source community for their valuable tools and resources.
-- thanks to campusx and nitin sir.
+Open any notebook and run the cells top to bottom. The Power BI report opens in Power BI Desktop.
 
 ---
 
-### Contact
-For any queries or suggestions, reach out at [miss.palakjian04@gmail.com](miss.palakjian04@gmail.com).
-
----
-
-Thank you for exploring the **Inventory Management System**!
-
+Made by [Palak Jain](https://github.com/palakjain04) · [LinkedIn](https://www.linkedin.com/in/palak-jain-06a75a218)
